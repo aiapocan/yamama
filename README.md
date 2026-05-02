@@ -1,69 +1,61 @@
 # Ya Mama 🤖💬
 
-**An Arabic-first family chat app powered by Anthropic Claude.**
+**An Arabic-first AI family chat app powered by Anthropic Claude.**
 
-Ya Mama gives families warm, multi-character AI conversations in Arabic — built mobile-first with Expo and React Native, backed by a small Express API that streams responses from Claude.
-
-> Built by [@aiapocan](https://github.com/aiapocan) — a side project in AI-native, Arabic-first product design.
+Multi-character AI conversations in Arabic — built mobile-first with Expo and React Native, backed by an Express API that streams responses from Claude in real time.
 
 ---
 
-## Why this project
+## What makes this different
 
-Most AI chat apps are English-first and feel impersonal. Ya Mama is built around three ideas:
+Most AI chat apps are English-first and feel generic. Ya Mama is built around three principles:
 
-- **Arabic-first UX** — fonts, RTL layout, and character voices designed for Arabic speakers from day one (not bolted on).
-- **Multi-character chat** — different AI personas with their own tone, memory, and conversation style.
-- **Family-safe** — built so parents and kids can both use it without surprises.
+- **Arabic-first UX** — RTL layout, Cairo Arabic typography, and character voices designed for Arabic speakers from day one
+- **Multi-character agents** — distinct AI personas with their own tone, response style, and conversational behavior
+- **Family-safe by design** — built for parents and kids to use together without friction
 
 ---
 
 ## Tech stack
 
-**Mobile (`/yamama`)**
-- Expo SDK 54  ·  React Native 0.81  ·  React 19
+**Mobile**
+- Expo SDK 54 · React Native 0.81 · React 19
 - Expo Router (file-based navigation)
-- Zustand for state
+- Zustand (state management)
 - TypeScript
-- Cairo (Arabic Google Font) for typography
+- Cairo Google Font (Arabic typography)
 - Expo modules: AV, Speech, Haptics, Image Picker, Linear Gradient, Blur
 
-**Backend (`/server`)**
+**Backend**
 - Node.js + Express + TypeScript
-- Anthropic SDK (`@anthropic-ai/sdk`) for Claude streaming
-- OpenAI Whisper-style transcription (optional)
-- Streaming responses over HTTP
+- Anthropic SDK (`@anthropic-ai/sdk`) — streaming responses via SSE
+- Optional: OpenAI Whisper for audio transcription
 - ts-node-dev for local development
 
 ---
 
-## Project shape
+## Architecture
 
 ```
 yamama-app/
-├── yamama/         Expo Router app — onboarding, chats, memories, settings, paywall
-└── server/         Express API — /api/chat (streaming), /api/transcribe
+├── yamama/    Expo Router app — onboarding, chats, memories, settings, paywall
+└── server/    Express API — /api/chat (streaming), /api/transcribe
 ```
 
 ---
 
-## Local development
+## Local setup
 
 ### Backend
 
-1. Copy `server/.env.example` → `server/.env`
-2. Set `ANTHROPIC_API_KEY` (required) and `OPENAI_API_KEY` (optional, for audio transcription)
-3. Start the API:
-
 ```bash
 cd server
+cp .env.example .env      # set ANTHROPIC_API_KEY (required), OPENAI_API_KEY (optional)
 npm install
-npm run dev
+npm run dev               # runs on http://localhost:3001
 ```
 
-Server runs on `http://localhost:3001`.
-
-### Mobile app
+### Mobile
 
 ```bash
 cd yamama
@@ -71,36 +63,30 @@ npm install
 EXPO_PUBLIC_API_URL=http://localhost:3001 npm start
 ```
 
-Without `EXPO_PUBLIC_API_URL`:
-- Web uses the current browser hostname on port 3001
-- Native dev builds infer the Metro host on port 3001
-
 ---
 
-## Current status
+## Status
 
-- ✅ Streaming chat wired through `/api/chat`
-- ✅ `/api/transcribe` supports text normalization and audio transcription when `OPENAI_API_KEY` is set
-- ✅ Local persistence for notification settings
-- 🚧 Premium purchase flow (currently simulated — payment provider integration in progress)
-- 🚧 Cloud sync for chat memories
-- 🚧 Voice mode with character-specific TTS
+| Feature | Status |
+|---------|--------|
+| Streaming chat via `/api/chat` | ✅ Shipped |
+| Audio transcription via `/api/transcribe` | ✅ Shipped |
+| Local notification preferences | ✅ Shipped |
+| Premium paywall flow | 🚧 In progress |
+| Cloud sync for chat memories | 🚧 In progress |
+| Character-specific TTS voice mode | 🚧 In progress |
 
 ---
 
 ## What I learned building this
 
-- **Streaming SSE through React Native** — handling chunked responses on iOS/Android while keeping the UI smooth.
-- **Arabic typography in Expo** — getting Cairo to render correctly RTL across all screens, including mixed-direction text.
-- **Cost-aware prompt design** — system prompts tuned for short, warm replies that don't burn tokens.
-- **Side-project scope discipline** — shipping a v1 in weeks instead of months by ruthlessly cutting features.
+- **Streaming SSE on React Native** — handling chunked HTTP responses smoothly on iOS and Android
+- **Arabic typography in Expo** — Cairo font rendering correctly RTL across all screens including mixed-direction text
+- **Cost-aware prompt design** — system prompts tuned for short, warm replies without burning tokens
+- **Agentic character design** — giving each AI persona distinct behavior through prompt architecture rather than fine-tuning
 
 ---
 
 ## License
 
-Personal project, all rights reserved. Ping me if you want to discuss the implementation.
-
----
-
-*Built in Istanbul. Maintained between deep dives into n8n automation and customer-service AI.*
+Personal project, all rights reserved.
